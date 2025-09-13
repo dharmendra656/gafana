@@ -1,0 +1,896 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 66,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.1.0",
+      "targets": [
+        {
+          "query": "from(bucket: \"sha\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"hello\")\n  |> filter(fn: (r) => r[\"_field\"] == \"grand_total\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"mean\")",
+          "refId": "A"
+        }
+      ],
+      "title": "New panel",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "bet0sz40mn56oa"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "id": 65,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.1.0",
+      "targets": [
+        {
+          "dataset": "mydb",
+          "datasource": {
+            "type": "mysql",
+            "uid": "bet0sz40mn56oa"
+          },
+          "editorMode": "builder",
+          "format": "table",
+          "rawSql": "SELECT MAX(grand_total) FROM mydb.kwh_log GROUP BY grand_total LIMIT 50 ",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "name": "MAX",
+                "parameters": [
+                  {
+                    "name": "grand_total",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "name": "grand_total",
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          },
+          "table": "kwh_log"
+        }
+      ],
+      "title": "New panel",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 0,
+        "y": 16
+      },
+      "id": 64,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const container = htmlNode;\n\n  // Clear and rebuild the table\n  function renderTable() {\n    container.innerHTML = '<h3>📅 Unplanned Downtime Records</h3>';\n\n    const table = document.createElement('table');\n    table.style.width = '100%';\n    table.border = '1';\n\n    table.innerHTML = `\n      <tr>\n        <th>Time</th>\n        <th>Line</th>\n        <th>Machine</th>\n        <th>Reason</th>\n        <th>Duration (min)</th>\n        <th>Shift</th>\n        <th>Remarks</th>\n      </tr>\n    `;\n\n    const records = window.plannedDowntimeData || [];\n\n    if (records.length === 0) {\n      const empty = document.createElement('tr');\n      empty.innerHTML = `<td colspan=\"7\" style=\"text-align:center\">No planned downtime found.</td>`;\n      table.appendChild(empty);\n    } else {\n      records.forEach(r => {\n        const row = document.createElement('tr');\n        row.innerHTML = `\n          <td>${new Date(r.time).toLocaleString()}</td>\n          <td>${r.line}</td>\n          <td>${r.machine}</td>\n          <td>${r.reason}</td>\n          <td>${r.duration}</td>\n          <td>${r.shift}</td>\n          <td>${r.remarks}</td>\n        `;\n        table.appendChild(row);\n      });\n    }\n\n    container.appendChild(table);\n  }\n\n  renderTable();\n\n  // 🟡 Listen for updates from submit panel\n  window.addEventListener('updatePlannedDowntime', renderTable);\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"lineId\"  or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 24
+      },
+      "id": 63,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const root = htmlNode;          // the panel’s shadow‑DOM root\n\n  root.innerHTML = `\n    <div style=\"display:grid;gap:10px;max-width:400px;\">\n      <label>Line \n        <select id=\"line\">\n          <option value=\"\">-- Select Line --</option>\n          <option>Line 1</option><option>Line 2</option>\n        </select>\n      </label>\n      <label>Machine <input id=\"machine\" placeholder=\"Enter machine\"/></label>\n      <label>Date <input type=\"date\" id=\"date\"/></label>\n      <label>Shift \n        <select id=\"shift\">\n          <option>Shift A</option><option>Shift B</option><option>Shift C</option>\n        </select>\n      </label>\n      <label>Start Time <input type=\"time\" id=\"startTime\"/></label>\n      <label>End Time   <input type=\"time\" id=\"endTime\"/></label>\n      <label>Reason <input id=\"reason\" placeholder=\"Enter reason\"/></label>\n      <label>Remarks <input id=\"remarks\" placeholder=\"Optional…\"/></label>\n      <button id=\"submitDowntime\" style=\"padding:6px 18px;background:#2563eb;color:white;border:none;border-radius:4px;\">Submit</button>\n    </div>\n  `;\n\n  const submitBtn = root.querySelector('#submitDowntime');\n\n  submitBtn.addEventListener('click', () => {\n    const line     = root.querySelector('#line').value;\n    const machine  = root.querySelector('#machine').value;\n    const date     = root.querySelector('#date').value;\n    const shift    = root.querySelector('#shift').value;\n    const start    = root.querySelector('#startTime').value;\n    const end      = root.querySelector('#endTime').value;\n    const reason   = root.querySelector('#reason').value;\n    const remarks  = root.querySelector('#remarks').value;\n\n    if (!line || !machine || !date || !start || !end || !reason) {\n      alert('Please fill all required fields'); return;\n    }\n\n    const startMs  = new Date(`1970-01-01T${start}`).getTime();\n    const endMs    = new Date(`1970-01-01T${end}`).getTime();\n    const duration = Math.round((endMs - startMs) / 60000);   // minutes\n\n    const record = {\n      time: new Date().toISOString(),\n      line, machine, reason, duration, shift, remarks,\n      type: 'planned'\n    };\n\n    window.plannedDowntimeData = window.plannedDowntimeData || [];\n    window.plannedDowntimeData.push(record);\n\n    window.dispatchEvent(new CustomEvent('updatePlannedDowntime'));\n    alert('✅ Planned downtime submitted');\n  });\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"lineId\"  or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 34
+      },
+      "id": 60,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const container = htmlNode.getElementById('container') || (() => {\n    const div = document.createElement('div');\n    div.id = 'container';\n    htmlNode.appendChild(div);\n    return div;\n  })();\n\n  container.innerHTML = `\n    <div style=\"font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto;\">\n      <h3>📅 Planned Downtime Entry</h3>\n      <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 15px;\">\n        <label>Line \n          <select id=\"line\" style=\"width: 100%\">\n            <option value=\"\">-- Select Line --</option>\n            <option value=\"Line 1\">Line 1</option>\n            <option value=\"Line 2\">Line 2</option>\n          </select>\n        </label>\n        <label>Machine \n          <select id=\"machine\" style=\"width: 100%\">\n            <option value=\"\">-- Select Machine --</option>\n            <option value=\"cooling hub\">cooling hub</option>\n            <option value=\"assembly unit\">assembly unit</option>\n          </select>\n        </label>\n        <label>Date <input type=\"date\" id=\"date\" style=\"width: 100%\"/></label>\n        <label>Shift <select id=\"shift\" style=\"width: 100%\">\n          <option>Shift A</option>\n          <option>Shift B</option>\n          <option>Shift C</option>\n        </select></label>\n        <label>Start Time <input type=\"time\" id=\"startTime\" style=\"width: 100%\"/></label>\n        <label>End Time <input type=\"time\" id=\"endTime\" style=\"width: 100%\"/></label>\n        <label>Reason <input id=\"reason\" placeholder=\"Enter Reason\" style=\"width: 100%\"/></label>\n        <label>Remarks <input id=\"remarks\" placeholder=\"Optional...\" style=\"width: 100%\"/></label>\n      </div>\n      <button id=\"submitDowntime\" style=\"margin-top: 15px; padding: 8px 20px; background: #2563eb; color: white; border: none; border-radius: 6px;\">Submit</button>\n\n      <hr style=\"margin: 30px 0\"/>\n\n      <h3>📊 Planned Downtime Timeline</h3>\n      <canvas id=\"downtimeChart\" style=\"width: 100%; height: 300px;\"></canvas>\n    </div>\n  `;\n\n  if (typeof Chart === 'undefined') {\n    const script = document.createElement('script');\n    script.src = 'https://cdn.jsdelivr.net/npm/chart.js';\n    script.onload = setupChart;\n    document.head.appendChild(script);\n  } else {\n    setupChart();\n  }\n\n  function setupChart() {\n    const ctx = document.getElementById('downtimeChart').getContext('2d');\n    const chartData = {\n      labels: [],\n      datasets: [{\n        label: 'Downtime Duration (min)',\n        backgroundColor: '#f97316',\n        data: []\n      }]\n    };\n\n    const myChart = new Chart(ctx, {\n      type: 'bar',\n      data: chartData,\n      options: {\n        responsive: true,\n        scales: {\n          x: {\n            title: { display: true, text: 'Reason (Machine)' },\n            ticks: { maxRotation: 45, minRotation: 0 }\n          },\n          y: {\n            title: { display: true, text: 'Duration (minutes)' },\n            beginAtZero: true\n          }\n        }\n      }\n    });\n\n    // Handle manual entry\n    document.getElementById('submitDowntime').onclick = () => {\n      const machine = document.getElementById('machine').value;\n      const start = document.getElementById('startTime').value;\n      const end = document.getElementById('endTime').value;\n      const reason = document.getElementById('reason').value;\n\n      if (!start || !end || !reason) {\n        alert(\"Please enter start time, end time, and reason.\");\n        return;\n      }\n\n      const startTime = new Date(`1970-01-01T${start}`);\n      const endTime = new Date(`1970-01-01T${end}`);\n      const duration = Math.round((endTime - startTime) / 60000);\n\n      const label = `${reason} (${machine})`;\n      chartData.labels.push(label);\n      chartData.datasets[0].data.push(duration);\n      myChart.update();\n    };\n\n    // Fetch & render data based on selected Line and Machine\n    async function fetchAndRenderData() {\n      const line = document.getElementById('line').value;\n      const machine = document.getElementById('machine').value;\n      if (!line || !machine) return;\n\n      // Simulated real-time data (replace with real fetch/API)\n      const simulatedData = [\n        { timestamp: '2025-07-07 12:18:37', reason: 'Cleaning', machine: 'cooling hub', duration: 6 },\n        { timestamp: '2025-07-07 12:19:37', reason: 'Breakdown', machine: 'cooling hub', duration: 7 },\n        { timestamp: '2025-07-07 12:20:37', reason: 'Setup', machine: 'cooling hub', duration: 8 },\n        { timestamp: '2025-07-07 12:21:37', reason: 'Lubrication', machine: 'cooling hub', duration: 9 },\n        { timestamp: '2025-07-07 12:22:37', reason: 'Alignment', machine: 'cooling hub', duration: 10 },\n      ].filter(entry => entry.machine === machine);\n\n      // Clear chart\n      chartData.labels.length = 0;\n      chartData.datasets[0].data.length = 0;\n\n      for (const entry of simulatedData) {\n        chartData.labels.push(`${entry.reason} (${entry.machine})`);\n        chartData.datasets[0].data.push(entry.duration);\n      }\n\n      myChart.update();\n    }\n\n    document.getElementById('line').addEventListener('change', fetchAndRenderData);\n    document.getElementById('machine').addEventListener('change', fetchAndRenderData);\n  }\n})();\n(function () {\n  const container = htmlNode.getElementById('container') || (() => {\n    const div = document.createElement('div');\n    div.id = 'container';\n    htmlNode.appendChild(div);\n    return div;\n  })();\n\n  container.innerHTML = `\n    <div style=\"font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto;\">\n      <h3>📅 Planned Downtime Entry</h3>\n      <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 15px;\">\n        <label>Line \n          <select id=\"line\" style=\"width: 100%\">\n            <option value=\"\">-- Select Line --</option>\n            <option value=\"Line 1\">Line 1</option>\n            <option value=\"Line 2\">Line 2</option>\n          </select>\n        </label>\n        <label>Machine \n          <select id=\"machine\" style=\"width: 100%\">\n            <option value=\"\">-- Select Machine --</option>\n            <option value=\"cooling hub\">cooling hub</option>\n            <option value=\"assembly unit\">assembly unit</option>\n          </select>\n        </label>\n        <label>Date <input type=\"date\" id=\"date\" style=\"width: 100%\"/></label>\n        <label>Shift <select id=\"shift\" style=\"width: 100%\">\n          <option>Shift A</option>\n          <option>Shift B</option>\n          <option>Shift C</option>\n        </select></label>\n        <label>Start Time <input type=\"time\" id=\"startTime\" style=\"width: 100%\"/></label>\n        <label>End Time <input type=\"time\" id=\"endTime\" style=\"width: 100%\"/></label>\n        <label>Reason <input id=\"reason\" placeholder=\"Enter Reason\" style=\"width: 100%\"/></label>\n        <label>Remarks <input id=\"remarks\" placeholder=\"Optional...\" style=\"width: 100%\"/></label>\n      </div>\n      <button id=\"submitDowntime\" style=\"margin-top: 15px; padding: 8px 20px; background: #2563eb; color: white; border: none; border-radius: 6px;\">Submit</button>\n\n      <hr style=\"margin: 30px 0\"/>\n\n      <h3>📊 Planned Downtime Timeline</h3>\n      <canvas id=\"downtimeChart\" style=\"width: 100%; height: 300px;\"></canvas>\n    </div>\n  `;\n\n  if (typeof Chart === 'undefined') {\n    const script = document.createElement('script');\n    script.src = 'https://cdn.jsdelivr.net/npm/chart.js';\n    script.onload = setupChart;\n    document.head.appendChild(script);\n  } else {\n    setupChart();\n  }\n\n  function setupChart() {\n    const ctx = document.getElementById('downtimeChart').getContext('2d');\n    const chartData = {\n      labels: [],\n      datasets: [{\n        label: 'Downtime Duration (min)',\n        backgroundColor: '#f97316',\n        data: []\n      }]\n    };\n\n    const myChart = new Chart(ctx, {\n      type: 'bar',\n      data: chartData,\n      options: {\n        responsive: true,\n        scales: {\n          x: {\n            title: { display: true, text: 'Reason (Machine)' },\n            ticks: { maxRotation: 45, minRotation: 0 }\n          },\n          y: {\n            title: { display: true, text: 'Duration (minutes)' },\n            beginAtZero: true\n          }\n        }\n      }\n    });\n\n    // Handle manual entry\n    document.getElementById('submitDowntime').onclick = () => {\n      const machine = document.getElementById('machine').value;\n      const start = document.getElementById('startTime').value;\n      const end = document.getElementById('endTime').value;\n      const reason = document.getElementById('reason').value;\n\n      if (!start || !end || !reason) {\n        alert(\"Please enter start time, end time, and reason.\");\n        return;\n      }\n\n      const startTime = new Date(`1970-01-01T${start}`);\n      const endTime = new Date(`1970-01-01T${end}`);\n      const duration = Math.round((endTime - startTime) / 60000);\n\n      const label = `${reason} (${machine})`;\n      chartData.labels.push(label);\n      chartData.datasets[0].data.push(duration);\n      myChart.update();\n    };\n\n    // Fetch & render data based on selected Line and Machine\n    async function fetchAndRenderData() {\n      const line = document.getElementById('line').value;\n      const machine = document.getElementById('machine').value;\n      if (!line || !machine) return;\n\n      // Simulated real-time data (replace with real fetch/API)\n      const simulatedData = [\n        { timestamp: '2025-07-07 12:18:37', reason: 'Cleaning', machine: 'cooling hub', duration: 6 },\n        { timestamp: '2025-07-07 12:19:37', reason: 'Breakdown', machine: 'cooling hub', duration: 7 },\n        { timestamp: '2025-07-07 12:20:37', reason: 'Setup', machine: 'cooling hub', duration: 8 },\n        { timestamp: '2025-07-07 12:21:37', reason: 'Lubrication', machine: 'cooling hub', duration: 9 },\n        { timestamp: '2025-07-07 12:22:37', reason: 'Alignment', machine: 'cooling hub', duration: 10 },\n      ].filter(entry => entry.machine === machine);\n\n      // Clear chart\n      chartData.labels.length = 0;\n      chartData.datasets[0].data.length = 0;\n\n      for (const entry of simulatedData) {\n        chartData.labels.push(`${entry.reason} (${entry.machine})`);\n        chartData.datasets[0].data.push(entry.duration);\n      }\n\n      myChart.update();\n    }\n\n    document.getElementById('line').addEventListener('change', fetchAndRenderData);\n    document.getElementById('machine').addEventListener('change', fetchAndRenderData);\n  }\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"lineId\"  or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 16,
+        "x": 0,
+        "y": 44
+      },
+      "id": 61,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const container = htmlNode;\n  container.innerHTML = '<h3>🛑 Unplanned Downtime Records</h3>';\n\n  const table = document.createElement('table');\n  table.style.width = '100%';\n  table.border = '1';\n  const header = '<tr><th>Time</th><th>Line</th><th>Machine</th><th>Reason</th><th>Duration</th></tr>';\n  table.innerHTML = header;\n\n  // Assume `data` from InfluxDB contains parsed values\n  const records = []; // ← here populate this from `data.series`\n  data.series.forEach(series => {\n    const timeField = series.fields.find(f => f.name === '_time');\n    const reasonField = series.fields.find(f => f.name === 'reason');\n    const lineField = series.fields.find(f => f.name === 'line');\n    const machineField = series.fields.find(f => f.name === 'machine');\n    const durationField = series.fields.find(f => f.name === 'duration');\n    const typeField = series.fields.find(f => f.name === 'type');\n\n    for (let i = 0; i < timeField.values.length; i++) {\n      if (typeField?.values.get(i) === 'unplanned') {\n        records.push({\n          time: timeField.values.get(i),\n          reason: reasonField.values.get(i),\n          machine: machineField.values.get(i),\n          line: lineField.values.get(i),\n          duration: durationField.values.get(i)\n        });\n      }\n    }\n  });\n\n  records.forEach(r => {\n    const row = document.createElement('tr');\n    row.innerHTML = `\n      <td>${new Date(r.time).toLocaleString()}</td>\n      <td>${r.line}</td>\n      <td>${r.machine}</td>\n      <td>${r.reason}</td>\n      <td>${r.duration} min</td>\n    `;\n    table.appendChild(row);\n  });\n\n  container.appendChild(table);\n})();\n(function () {\n  const container = htmlNode;\n  container.innerHTML = '<h3>🛑 Unplanned Downtime Records</h3>';\n\n  const table = document.createElement('table');\n  table.style.width = '100%';\n  table.border = '1';\n  const header = '<tr><th>Time</th><th>Line</th><th>Machine</th><th>Reason</th><th>Duration</th></tr>';\n  table.innerHTML = header;\n\n  // Assume `data` from InfluxDB contains parsed values\n  const records = []; // ← here populate this from `data.series`\n  data.series.forEach(series => {\n    const timeField = series.fields.find(f => f.name === '_time');\n    const reasonField = series.fields.find(f => f.name === 'reason');\n    const lineField = series.fields.find(f => f.name === 'line');\n    const machineField = series.fields.find(f => f.name === 'machine');\n    const durationField = series.fields.find(f => f.name === 'duration');\n    const typeField = series.fields.find(f => f.name === 'type');\n\n    for (let i = 0; i < timeField.values.length; i++) {\n      if (typeField?.values.get(i) === 'unplanned') {\n        records.push({\n          time: timeField.values.get(i),\n          reason: reasonField.values.get(i),\n          machine: machineField.values.get(i),\n          line: lineField.values.get(i),\n          duration: durationField.values.get(i)\n        });\n      }\n    }\n  });\n\n  records.forEach(r => {\n    const row = document.createElement('tr');\n    row.innerHTML = `\n      <td>${new Date(r.time).toLocaleString()}</td>\n      <td>${r.line}</td>\n      <td>${r.machine}</td>\n      <td>${r.reason}</td>\n      <td>${r.duration} min</td>\n    `;\n    table.appendChild(row);\n  });\n\n  container.appendChild(table);\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"lineId\"  or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 16,
+        "x": 0,
+        "y": 48
+      },
+      "id": 62,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const container = htmlNode;\n  container.innerHTML = '<h3>📅 Planned Downtime Records</h3>';\n\n  const table = document.createElement('table');\n  table.style.width = '100%';\n  table.border = '1';\n  const header = '<tr><th>Time</th><th>Line</th><th>Machine</th><th>Reason</th><th>Duration</th></tr>';\n  table.innerHTML = header;\n\n  // Assume `data` from InfluxDB contains parsed values\n  const records = [];\n  data.series.forEach(series => {\n    const timeField = series.fields.find(f => f.name === '_time');\n    const reasonField = series.fields.find(f => f.name === 'reason');\n    const lineField = series.fields.find(f => f.name === 'line');\n    const machineField = series.fields.find(f => f.name === 'machine');\n    const durationField = series.fields.find(f => f.name === 'duration');\n    const typeField = series.fields.find(f => f.name === 'type');\n\n    for (let i = 0; i < timeField.values.length; i++) {\n      if (typeField?.values.get(i) === 'planned') {  // <-- Only this line was changed\n        records.push({\n          time: timeField.values.get(i),\n          reason: reasonField.values.get(i),\n          machine: machineField.values.get(i),\n          line: lineField.values.get(i),\n          duration: durationField.values.get(i)\n        });\n      }\n    }\n  });\n\n  records.forEach(r => {\n    const row = document.createElement('tr');\n    row.innerHTML = `\n      <td>${new Date(r.time).toLocaleString()}</td>\n      <td>${r.line}</td>\n      <td>${r.machine}</td>\n      <td>${r.reason}</td>\n      <td>${r.duration} min</td>\n    `;\n    table.appendChild(row);\n  });\n\n  container.appendChild(table);\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"lineId\"  or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 16,
+        "x": 0,
+        "y": 53
+      },
+      "id": 59,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const container = htmlNode.getElementById('container') || (() => {\n    const div = document.createElement('div');\n    div.id = 'container';\n    htmlNode.appendChild(div);\n    return div;\n  })();\n\n  function updatePanel() {\n    container.innerHTML = '';\n\n    try {\n      const series = data.series[0];\n      if (!series) throw new Error(\"No series data found\");\n\n      const lastIndex = series.fields[0].values.length - 1;\n\n      const shiftField = series.fields.find(f => f.name === \"shift\");\n      const productionField = series.fields.find(f => f.name === \"totalProduction\");\n      const timeField = series.fields.find(f => f.name === \"_time\");\n\n      if (!shiftField || !productionField || !timeField) {\n        throw new Error(\"Required fields missing: shift, totalProduction, _time.\");\n      }\n\n      const shift = shiftField.values.get(lastIndex) || \"Unknown\";\n      const actualProduction = parseInt(productionField.values.get(lastIndex)) || 0;\n      const now = new Date(timeField.values.get(lastIndex));\n      const nowStr = now.toLocaleTimeString();\n\n      const shiftMap = {\n        \"Shift A\": \"07:00:00\",\n        \"Shift B\": \"15:30:00\",\n        \"Shift C\": \"00:00:00\"\n      };\n\n      const shiftStartStr = shiftMap[shift] || \"00:00:00\";\n      const [h, m, s] = shiftStartStr.split(\":\").map(Number);\n      const shiftStart = new Date(now);\n      shiftStart.setHours(h, m, s, 0);\n      if (shift === \"Shift C\" && now.getHours() < 7) {\n        shiftStart.setDate(shiftStart.getDate() - 1);\n      }\n\n      const elapsedMs = now - shiftStart;\n      const elapsedSec = Math.floor(elapsedMs / 1000);\n      const hh = String(Math.floor(elapsedSec / 3600)).padStart(2, '0');\n      const mm = String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0');\n      const ss = String(elapsedSec % 60).padStart(2, '0');\n      const elapsedStr = `${hh}:${mm}:${ss}`;\n\n      const actualRunTime = elapsedSec / 3600;\n      const totalAvailableTime = 8;\n      const availability = actualRunTime / totalAvailableTime;\n\n      const plannedProduction = elapsedSec / 60; // 1 part per minute\n      const performance = actualProduction / plannedProduction;\n      const quality = 0.95;\n\n      const efficiency = performance * 100;\n      const oee = availability * performance * quality;\n      const oeePercent = (oee * 100).toFixed(1);\n      const efficiencyStr = efficiency.toFixed(1);\n      const barWidth = Math.min(efficiency, 100);\n      const efficiencyBarColor = efficiency >= 100 ? '#10b981' : '#facc15';\n\n      container.innerHTML = `\n        <div style=\"position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; font-family: sans-serif;\">\n          <div style=\"width: 90%; max-width: 1400px; max-height: 90vh; background: #1e293b; border-radius: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); padding: 25px;\">\n            ${renderCard(\"🕒 Current Time\", nowStr, \"white\")}\n            ${renderCard(\"👷 Current Shift\", shift, \"white\")}\n            ${renderCard(\"⏱ Elapsed Time\", elapsedStr, \"white\")}\n            ${renderCard(\"🧮 Planned Quantity\", plannedProduction.toFixed(1), \"orange\")}\n            ${renderCard(\"⚙️ Total Production\", actualProduction, \"#10b981\")}\n            ${renderEfficiencyCard(efficiencyStr, barWidth, efficiencyBarColor)}\n            ${renderCard(\"📈 OEE\", oeePercent + \"%\", \"#f87171\")}\n            ${renderCard(\"🟩 Availability\", (availability * 100).toFixed(1) + \"%\", \"#4ade80\")}\n            ${renderCard(\"📦 Performance\", (performance * 100).toFixed(1) + \"%\", \"#60a5fa\")}\n            ${renderCard(\"🔧 Quality\", (quality * 100).toFixed(1) + \"%\", \"#fbbf24\")}\n          </div>\n        </div>\n      `;\n\n    } catch (err) {\n      container.innerHTML = `<div style=\"color:red; font-size: 20px;\">❌ Error: ${err.message}</div>`;\n      console.error(\"Panel error:\", err);\n    }\n  }\n\n  function renderCard(title, value, color) {\n    return `\n      <div style=\"background: #334155; border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n        <div style=\"font-size: 18px; color: #93c5fd; margin-bottom: 6px;\">${title}</div>\n        <div style=\"font-size: 32px; color: ${color};\">${value}</div>\n      </div>\n    `;\n  }\n\n  function renderEfficiencyCard(efficiency, width, color) {\n    return `\n      <div style=\"background: #334155; border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n        <div style=\"font-size: 18px; color: #93c5fd; margin-bottom: 6px;\">📊 Efficiency</div>\n        <div style=\"font-size: 32px; color: ${color}; margin-bottom: 8px;\">${efficiency}%</div>\n        <div style=\"width: 100%; background: #1e293b; border-radius: 8px; height: 12px; overflow: hidden;\">\n          <div style=\"width: ${width}%; height: 100%; background: ${color}; transition: width 0.5s;\"></div>\n        </div>\n      </div>\n    `;\n  }\n\n  updatePanel();\n  setInterval(updatePanel, 1000); // Refresh every second\n})();\n(function () {\n  const container = htmlNode.getElementById('container') || (() => {\n    const div = document.createElement('div');\n    div.id = 'container';\n    htmlNode.appendChild(div);\n    return div;\n  })();\n\n  function updatePanel() {\n    container.innerHTML = '';\n\n    try {\n      const series = data.series[0];\n      if (!series) throw new Error(\"No series data found\");\n\n      const lastIndex = series.fields[0].values.length - 1;\n\n      const shiftField = series.fields.find(f => f.name === \"shift\");\n      const productionField = series.fields.find(f => f.name === \"totalProduction\");\n      const timeField = series.fields.find(f => f.name === \"_time\");\n\n      if (!shiftField || !productionField || !timeField) {\n        throw new Error(\"Required fields missing: shift, totalProduction, _time.\");\n      }\n\n      const shift = shiftField.values.get(lastIndex) || \"Unknown\";\n      const actualProduction = parseInt(productionField.values.get(lastIndex)) || 0;\n      const now = new Date(timeField.values.get(lastIndex));\n      const nowStr = now.toLocaleTimeString();\n\n      const shiftMap = {\n        \"Shift A\": \"07:00:00\",\n        \"Shift B\": \"15:30:00\",\n        \"Shift C\": \"00:00:00\"\n      };\n\n      const shiftStartStr = shiftMap[shift] || \"00:00:00\";\n      const [h, m, s] = shiftStartStr.split(\":\").map(Number);\n      const shiftStart = new Date(now);\n      shiftStart.setHours(h, m, s, 0);\n      if (shift === \"Shift C\" && now.getHours() < 7) {\n        shiftStart.setDate(shiftStart.getDate() - 1);\n      }\n\n      const elapsedMs = now - shiftStart;\n      const elapsedSec = Math.floor(elapsedMs / 1000);\n      const hh = String(Math.floor(elapsedSec / 3600)).padStart(2, '0');\n      const mm = String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0');\n      const ss = String(elapsedSec % 60).padStart(2, '0');\n      const elapsedStr = `${hh}:${mm}:${ss}`;\n\n      const actualRunTime = elapsedSec / 3600;\n      const totalAvailableTime = 8;\n      const availability = actualRunTime / totalAvailableTime;\n\n      const plannedProduction = elapsedSec / 60; // 1 part per minute\n      const performance = actualProduction / plannedProduction;\n      const quality = 0.95;\n\n      const efficiency = performance * 100;\n      const oee = availability * performance * quality;\n      const oeePercent = (oee * 100).toFixed(1);\n      const efficiencyStr = efficiency.toFixed(1);\n      const barWidth = Math.min(efficiency, 100);\n      const efficiencyBarColor = efficiency >= 100 ? '#10b981' : '#facc15';\n\n      container.innerHTML = `\n        <div style=\"position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; font-family: sans-serif;\">\n          <div style=\"width: 90%; max-width: 1400px; max-height: 90vh; background: #1e293b; border-radius: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); padding: 25px;\">\n            ${renderCard(\"🕒 Current Time\", nowStr, \"white\")}\n            ${renderCard(\"👷 Current Shift\", shift, \"white\")}\n            ${renderCard(\"⏱ Elapsed Time\", elapsedStr, \"white\")}\n            ${renderCard(\"🧮 Planned Quantity\", plannedProduction.toFixed(1), \"orange\")}\n            ${renderCard(\"⚙️ Total Production\", actualProduction, \"#10b981\")}\n            ${renderEfficiencyCard(efficiencyStr, barWidth, efficiencyBarColor)}\n            ${renderCard(\"📈 OEE\", oeePercent + \"%\", \"#f87171\")}\n            ${renderCard(\"🟩 Availability\", (availability * 100).toFixed(1) + \"%\", \"#4ade80\")}\n            ${renderCard(\"📦 Performance\", (performance * 100).toFixed(1) + \"%\", \"#60a5fa\")}\n            ${renderCard(\"🔧 Quality\", (quality * 100).toFixed(1) + \"%\", \"#fbbf24\")}\n          </div>\n        </div>\n      `;\n\n    } catch (err) {\n      container.innerHTML = `<div style=\"color:red; font-size: 20px;\">❌ Error: ${err.message}</div>`;\n      console.error(\"Panel error:\", err);\n    }\n  }\n\n  function renderCard(title, value, color) {\n    return `\n      <div style=\"background: #334155; border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n        <div style=\"font-size: 18px; color: #93c5fd; margin-bottom: 6px;\">${title}</div>\n        <div style=\"font-size: 32px; color: ${color};\">${value}</div>\n      </div>\n    `;\n  }\n\n  function renderEfficiencyCard(efficiency, width, color) {\n    return `\n      <div style=\"background: #334155; border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n        <div style=\"font-size: 18px; color: #93c5fd; margin-bottom: 6px;\">📊 Efficiency</div>\n        <div style=\"font-size: 32px; color: ${color}; margin-bottom: 8px;\">${efficiency}%</div>\n        <div style=\"width: 100%; background: #1e293b; border-radius: 8px; height: 12px; overflow: hidden;\">\n          <div style=\"width: ${width}%; height: 100%; background: ${color}; transition: width 0.5s;\"></div>\n        </div>\n      </div>\n    `;\n  }\n\n  updatePanel();\n  setInterval(updatePanel, 1000); // Refresh every second\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 75
+      },
+      "id": 58,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "calcsMutation": "standard",
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "\n  * {\n    box-sizing: border-box;\n  }\n\n  #container {\n    width: 100vw;\n    height: 100vh;\n    padding: 0%;\n    margin: 0%;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    background: #f0f0f0;\n  }\n\n  .box {\n    width: 100%;\n    height: 100%;\n    max-width: none;\n    max-height: none;\n    padding: 30px;\n    border: 2px solid #555;\n    border-radius: 15px;\n    background-color: #140dd8;\n    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.1);\n    font-size: 18px;\n    line-height: 1.6;\n    \n    /* Resizable feature */\n    resize: both;      /* allows resizing horizontally and vertically */\n    overflow: auto;    /* important to make scrollbars visible when resized */\n  }\n\n",
+        "dynamicData": false,
+        "dynamicFieldDisplayValues": false,
+        "dynamicHtmlGraphics": false,
+        "dynamicProps": false,
+        "html": "<div id=\"container\"></div>\n",
+        "onInit": "const htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = '✔️ Success!';\n  htmlgraphicsText.style.color = theme.isDark ? 'green' : 'red';\n}\n",
+        "onInitOnResize": false,
+        "onRender": "(function () {\n  const container = htmlNode.getElementById('container') || (() => {\n    const div = document.createElement('div');\n    div.id = 'container';\n    htmlNode.appendChild(div);\n    return div;\n  })();\n\n  container.innerHTML = '';\n\n  try {\n    const series = data.series[0];\n    if (!series) throw new Error(\"No series data found\");\n\n    // Get the last row index\n    const lastIndex = series.length - 1;\n\n    // Find fields\n    const shiftField = series.fields.find(f => f.name === \"shift\");\n    const productionField = series.fields.find(f => f.name === \"totalProduction\");\n    const timeField = series.fields.find(f => f.name === \"_time\");\n\n    if (!shiftField || !productionField || !timeField) {\n      throw new Error(\"One or more required fields (shift, totalProduction, _time) are missing.\");\n    }\n\n    const shiftName = shiftField.values.get(lastIndex) || \"Unknown\";\n    const totalProduction = parseInt(productionField.values.get(lastIndex)) || 0;\n    const currentTime = new Date(timeField.values.get(lastIndex)).toLocaleTimeString();\n\n    // Shift mapping\n    const shiftMap = {\n      \"Shift A\": \"07:00:00\",\n      \"Shift B\": \"15:30:00\",\n      \"Shift C\": \"00:00:00\"\n    };\n\n    const now = new Date();\n    const shiftStartStr = shiftMap[shiftName] || \"00:00:00\";\n    const [h, m, s] = shiftStartStr.split(\":\").map(Number);\n    const shiftStart = new Date(now);\n    shiftStart.setHours(h, m, s, 0);\n    if (shiftName === \"Shift C\" && now.getHours() < 7) {\n      shiftStart.setDate(shiftStart.getDate() - 1); // handle midnight shift\n    }\n\n    const elapsedMs = now - shiftStart;\n    const elapsedSec = Math.floor(elapsedMs / 1000);\n    const expectedParts = elapsedSec / 60;\n\n    const rawEfficiency = expectedParts > 0 ? (totalProduction / expectedParts) * 100 : 0;\n    const displayEfficiency = Math.min(rawEfficiency, 100).toFixed(1);\n    const barWidth = displayEfficiency;\n\n    const hh = String(Math.floor(elapsedSec / 3600)).padStart(2, '0');\n    const mm = String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0');\n    const ss = String(elapsedSec % 60).padStart(2, '0');\n    const elapsedStr = `${hh}:${mm}:${ss}`;\n    const efficiencyBarColor = rawEfficiency >= 100 ? '#10b981' : '#facc15';\n\n    container.innerHTML = `\n      <div style=\"\n        position: fixed;\n        inset: 0;\n        background: #0f172a;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        font-family: sans-serif;\n      \">\n        <div style=\"\n          width: 90%;\n          max-width: 1400px;\n          max-height: 90vh;\n          background: #1e293b;\n          border-radius: 20px;\n          display: grid;\n          grid-template-columns: repeat(3, 1fr);\n          gap: 25px;\n          box-shadow: 0 10px 25px rgba(0,0,0,0.5);\n          padding: 25px;\n        \">\n          ${renderCard(\"🕒 Current Time\", currentTime, \"white\")}\n          ${renderCard(\"👷 Current Shift\", shiftName, \"white\")}\n          ${renderCard(\"⏱ Elapsed Time\", elapsedStr, \"white\")}\n          ${renderCard(\"🧮 Planned Quantity\", expectedParts.toFixed(1), \"orange\")}\n          ${renderCard(\"⚙️ Total Production\", totalProduction, \"#10b981\")}\n          ${renderEfficiencyCard(displayEfficiency, barWidth, efficiencyBarColor)}\n        </div>\n      </div>\n    `;\n\n    function renderCard(title, value, color) {\n      return `\n        <div style=\"background: #334155; border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n          <div style=\"font-size: 18px; color: #93c5fd; margin-bottom: 6px;\">${title}</div>\n          <div style=\"font-size: 32px; color: ${color};\">${value}</div>\n        </div>\n      `;\n    }\n\n    function renderEfficiencyCard(efficiency, width, color) {\n      return `\n        <div style=\"background: #334155; border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n          <div style=\"font-size: 18px; color: #93c5fd; margin-bottom: 6px;\">📊 Efficiency</div>\n          <div style=\"font-size: 32px; color: ${color}; margin-bottom: 8px;\">${efficiency}%</div>\n          <div style=\"width: 100%; background: #1e293b; border-radius: 8px; height: 12px; overflow: hidden;\">\n            <div style=\"width: ${width}%; height: 100%; background: ${color}; transition: width 0.5s;\"></div>\n          </div>\n        </div>\n      `;\n    }\n\n  } catch (err) {\n    container.innerHTML = `<div style=\"color:red; font-size: 20px;\">❌ Error: ${err.message}</div>`;\n    console.error(\"Panel error:\", err);\n  }\n})();\n",
+        "overflow": "visible",
+        "panelupdateOnMount": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull",
+            "last",
+            "firstNotNull",
+            "first",
+            "min",
+            "max",
+            "mean",
+            "sum",
+            "count",
+            "range",
+            "delta",
+            "step",
+            "diff",
+            "logmin",
+            "allIsZero",
+            "allIsNull",
+            "diffperc"
+          ]
+        },
+        "renderOnMount": false,
+        "rootCSS": "",
+        "useGrafanaScrollbar": true
+      },
+      "pluginVersion": "2.1.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "hide": false,
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "gapit-htmlgraphics-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "aeqmz9pn4188wb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 16,
+        "x": 0,
+        "y": 85
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "12.1.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "aeqmz9pn4188wb"
+          },
+          "query": "from(bucket: \"JBMI\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"hello_world11\" and\n    (r[\"_field\"] == \"shift\" or r[\"_field\"] == \"timestamp\" or r[\"_field\"] == \"totalProduction\")\n  )\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> yield(name: \"result\")\n",
+          "refId": "A"
+        }
+      ],
+      "title": "New panel",
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "schemaVersion": 41,
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "New dashboard",
+  "uid": "633f8e47-9df7-4b0e-88a9-9a4e6ac58f75",
+  "version": 38
+}
